@@ -1,0 +1,27 @@
+server:
+  port: 8002
+
+spring:
+  application:
+    name: eureka-consumer
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 10000  # 缓存时间 10 秒，默认 35 秒
+        capacity: 256
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:7001/eureka/,http://localhost:7002/eureka/
+  instance:
+    instance-id: consumer-8002
+    prefer-ip-address: true
